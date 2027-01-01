@@ -84,7 +84,7 @@ jobs:
         run: python scripts/artifacts_sync_gate.py >> "$GITHUB_OUTPUT"
 
       # GH-BUDGET-FLOOR-1 (issue 7071): a sync yields the shared token's last calls to the merge lane; a skipped run exits success.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.gate.outputs.run != 'false'
         with:
           node-version: "22"
