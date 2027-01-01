@@ -118,7 +118,7 @@ jobs:
           fi
 
       # ---- version-compare: steps of .github/workflows/version-compare.yml ----
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() }}
         with:
           node-version: '20'
@@ -250,7 +250,7 @@ jobs:
           python3 scripts/view_premerge.py $files
 
       # ---- charter-guard: steps of .github/workflows/charter-guard.yml ----
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() && steps.f.outputs.charter_guard == 'true' }}
         with:
           node-version: '20'
@@ -300,7 +300,7 @@ jobs:
           echo "$out" | grep -q "0 failed" \
             || { echo "::error::cloudflare changelog audit suite reported failures"; exit 1; }
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() && steps.f.outputs.charter_guard == 'true' }}
         with:
           node-version: '22'
@@ -421,7 +421,7 @@ jobs:
           python3 scripts/charter-guard.py "${{ steps.charter_range.outputs.base }}" "${{ steps.charter_range.outputs.head }}"
 
       # ---- code-loop-test: steps of .github/workflows/code-loop-test.yml ----
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() && steps.f.outputs.code_loop_test == 'true' }}
         with:
           node-version: "22"
@@ -468,7 +468,7 @@ jobs:
         run: node --no-warnings qnfo-code-orchestrator/dispatch-dedupe.test.mjs
 
       # ---- steward-test: steps of .github/workflows/steward-test.yml ----
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() && steps.f.outputs.steward_test == 'true' }}
         with:
           node-version: "24"
@@ -486,7 +486,7 @@ jobs:
         run: node --no-warnings qnfo-github-steward/portfolio-sync.test.mjs
 
       # ---- backlog-exec-test: steps of .github/workflows/backlog-exec-test.yml ----
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() && steps.f.outputs.backlog_exec_test == 'true' }}
         with:
           node-version: "22"
@@ -502,7 +502,7 @@ jobs:
       # PR-CHECK-CAP-5-1 follow-up: the suites that pin the workflow files, the ruleset config and the guard detectors ran only in the post-merge sweep (deploy-gate left the pull request
       # path), so a workflow change turned main red (ten suites on 2026-11-04, issue 7070). They take about 20 s together; the slow ones (version-bump-guard 48 s, migration-guard 19 s)
       # stay in the sweep. The dashboard worker.js is in the filter because worker-observability.test.mjs extracts functions from it by name.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() && steps.f.outputs.workflow_pins == 'true' }}
         with:
           node-version: "22"
@@ -518,7 +518,7 @@ jobs:
 
       # SELF-AUDIT-1 and NO-STANDALONE-DOCS-1 (owner directive 2026-11-06): the PR body needs a Self-audit section and a PR that changes documents needs code. Steps, not a job,
       # because PR-CHECK-CAP-5-1 caps a pull request at five entries. scripts/self_audit_pr.mjs holds the rule, scripts/r2_doc_audit.test.mjs the cases. Under 5 s.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
 
@@ -572,7 +572,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 scripts/identity-guard.py .
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() }}
         with:
           node-version: "22"
@@ -612,7 +612,7 @@ jobs:
         run: python3 scripts/adversarial-workers-guard.py
 
       # ---- model-floor-guard: steps of .github/workflows/model-floor-guard.yml ----
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() && steps.f.outputs.model_floor_guard == 'true' }}
         with:
           node-version: "20"
@@ -700,7 +700,7 @@ jobs:
       # deploy-gate left the PR path (PR-CHECK-CAP-5-1) and its push run is cancelled by the next merge, so a narrative-prompt-guard phrase, a worker entry that no longer loads, a metric without a
       # cause mapping or an anchor that stopped occurring once was seen only after the merge. scripts/pr_fast_guards.py runs the guards the change selects (about 45 s together), each through
       # scripts/regression_gate.py: a failure fails the pull request only if the base tree does not have it too. A step of this job, not a check of its own (owner cap: 5 entries).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: ${{ !cancelled() }}
         with:
           node-version: "22"
